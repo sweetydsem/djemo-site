@@ -127,6 +127,61 @@
       font-size: 11px;
     }
 
+    .actions {
+      padding: 0 30px 24px;
+    }
+
+    .button {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      background: #171717;
+      color: #eee;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover { border-color: #666; background: #222; }
+    .button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    dialog {
+      width: min(900px, calc(100% - 28px));
+      max-height: min(82vh, 900px);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #383838;
+      border-radius: 12px;
+      background: #101010;
+      color: #eee;
+    }
+
+    dialog::backdrop { background: rgb(0 0 0 / 78%); }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-head strong { font-size: 13px; }
+
+    #source-content {
+      max-height: calc(82vh - 60px);
+      margin: 0;
+      padding: 20px;
+      overflow: auto;
+      color: #c9c9c9;
+      font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre;
+      tab-size: 4;
+    }
+
     footer {
       padding: 22px 0 32px;
       border-top: 1px solid var(--line);
@@ -137,6 +192,7 @@
     @media (max-width: 700px) {
       .hero { padding-top: 62px; }
       .project-head { padding: 22px; }
+      .actions { padding: 0 22px 22px; }
       .badge { margin-top: 2px; }
     }
 
@@ -166,9 +222,12 @@
             <div>
               <p class="project-index">Проект 01 · Python</p>
               <h2 id="routerfinder-title">LAN Device Manager</h2>
-              <p class="description">Настольный менеджер устройств локальной сети. Файлы проекта доступны только владельцу.</p>
+              <p class="description">Настольный менеджер устройств локальной сети. Исходный код можно просмотреть на этой странице.</p>
             </div>
-            <span class="badge">Не опубликован</span>
+            <span class="badge">Код доступен</span>
+          </div>
+          <div class="actions">
+            <button class="button" id="show-routerfinder-source" type="button">Показать код</button>
           </div>
         </article>
 
@@ -177,15 +236,48 @@
             <div>
               <p class="project-index">Проект 02 · Python</p>
               <h2 id="podbor-title">Подбор</h2>
-              <p class="description">Проект из локальной коллекции. Файлы и инструкции не опубликованы.</p>
+              <p class="description">Проект из локальной коллекции. Исходный код не опубликован.</p>
             </div>
-            <span class="badge">Не опубликован</span>
+            <span class="badge">Код недоступен</span>
           </div>
         </article>
       </section>
     </main>
 
-    <footer>На сайте размещены только описания проектов.</footer>
+    <footer>Исходный код доступен только для LAN Device Manager.</footer>
   </div>
+
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-head">
+      <strong id="source-title">lan_device_manager_v2.py</strong>
+      <button class="button" id="close-source" type="button">Закрыть</button>
+    </div>
+    <pre id="source-content" aria-live="polite"><code>Загрузка исходного кода…</code></pre>
+  </dialog>
+
+  <script>
+    const sourceDialog = document.querySelector("#source-dialog");
+    const sourceContent = document.querySelector("#source-content");
+    let sourceLoaded = false;
+
+    document.querySelector("#show-routerfinder-source").addEventListener("click", async () => {
+      sourceDialog.showModal();
+      if (sourceLoaded) return;
+
+      try {
+        const response = await fetch("sources/lan_device_manager_v2.py");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        sourceContent.textContent = await response.text();
+        sourceLoaded = true;
+      } catch (error) {
+        sourceContent.textContent = `Не удалось загрузить исходный код: ${error.message}`;
+      }
+    });
+
+    document.querySelector("#close-source").addEventListener("click", () => sourceDialog.close());
+    sourceDialog.addEventListener("click", (event) => {
+      if (event.target === sourceDialog) sourceDialog.close();
+    });
+  </script>
 </body>
 </html>
