@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Проекты</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #090909;
+      color: #f3f3f3;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #929292;
+      --line: #292929;
+      --panel: #111;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: radial-gradient(ellipse at 50% -35%, #202020 0, #090909 52rem);
+    }
+
+    button, a { font: inherit; }
+
+    .wrap {
+      width: min(940px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .brand {
+      color: #f3f3f3;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+    .hero { padding: 82px 0 42px; }
+
+    .eyebrow {
+      color: #aaa;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(42px, 8vw, 68px);
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+
+    .intro {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 16px;
+      margin: 20px 0 80px;
+    }
+
+    .project {
+      overflow: hidden;
+      border: 1px solid #303030;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #141414, #0d0d0d 62%);
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 30px;
+    }
+
+    .project-index {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: -.045em;
+    }
+
+    .description {
+      max-width: 590px;
+      margin: 12px 0 0;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border: 1px solid #333;
+      border-radius: 999px;
+      color: #bbb;
+      font-size: 11px;
+    }
+
+    footer {
+      padding: 22px 0 32px;
+      border-top: 1px solid var(--line);
+      color: #777;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .hero { padding-top: 62px; }
+      .project-head { padding: 22px; }
+      .badge { margin-top: 2px; }
+    }
+
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, 940px); }
+      .project-head { flex-direction: column; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Главная">ПРОЕКТЫ</a>
+      <span>Python · личные проекты</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Небольшая коллекция</p>
+        <h1 id="page-title">Проекты</h1>
+        <p class="intro">Кратко о проектах. Исходные файлы не публикуются на этом сайте.</p>
+      </section>
+
+      <section class="project-list" aria-label="Список проектов">
+        <article class="project" aria-labelledby="routerfinder-title">
+          <div class="project-head">
+            <div>
+              <p class="project-index">Проект 01 · Python</p>
+              <h2 id="routerfinder-title">LAN Device Manager</h2>
+              <p class="description">Настольный менеджер устройств локальной сети. Файлы проекта доступны только владельцу.</p>
+            </div>
+            <span class="badge">Не опубликован</span>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="podbor-title">
+          <div class="project-head">
+            <div>
+              <p class="project-index">Проект 02 · Python</p>
+              <h2 id="podbor-title">Подбор</h2>
+              <p class="description">Проект из локальной коллекции. Файлы и инструкции не опубликованы.</p>
+            </div>
+            <span class="badge">Не опубликован</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>На сайте размещены только описания проектов.</footer>
+  </div>
+</body>
+</html>
